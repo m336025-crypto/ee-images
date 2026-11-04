@@ -1,0 +1,204 @@
+/* ───────── 南盛 · 通緝檔案 ───────── */
+
+.nsf{
+  --pp:#0b0a08; --ink:#ece1cd; --dim:#a79b8c; --mut:#6a5a47; --far:#4b4033;
+  --ln:#1d1811; --dsh:#2b2419; --red:#a8463a; --red2:#8c3a31; --cy:#9dc3bd;
+  position:relative; margin:0; padding:0 0 1px;
+  background:var(--pp);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  border-radius:12px; overflow:hidden; color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.9;
+}
+.nsf *{box-sizing:border-box}
+
+/* ── 警戒斜紋 ── */
+.nsf .bd,.nsf .bu{
+  height:9px;
+  background:repeating-linear-gradient(135deg,#2b2013 0 5px,#120d07 5px 10px);
+}
+.nsf .bd{border-bottom:1px solid #000;box-shadow:inset 0 -5px 8px -6px #000}
+.nsf .bu{border-top:1px solid #000;margin-top:26px}
+
+/* ── 標頭 ── */
+.nsf .hd{position:relative;padding:21px 94px 17px 21px;border-bottom:1px solid var(--ln)}
+.nsf .hd::after{
+  content:"";position:absolute;left:21px;right:21px;bottom:-1px;height:1px;
+  background:repeating-linear-gradient(to right,#4e4133 0 16px,transparent 16px 24px);
+}
+.nsf .eb{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:8px;letter-spacing:.36em;color:var(--red2);margin-bottom:10px;
+}
+.nsf h1{
+  margin:0;font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:22px;letter-spacing:.14em;color:#f0e5d1;font-weight:600;line-height:1.35;
+  text-shadow:0 1px 0 #000;
+}
+.nsf h1 small{
+  display:block;margin-top:9px;
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:8.5px;letter-spacing:.32em;color:var(--mut);font-weight:400;
+}
+.nsf .seal{
+  position:absolute;top:18px;right:16px;width:64px;height:64px;
+  border:2px solid var(--red2);border-radius:50%;transform:rotate(-13deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  opacity:.84;box-shadow:inset 0 0 0 1px rgba(140,58,49,.28);
+}
+.nsf .seal::before{
+  content:"";position:absolute;inset:4px;
+  border:1px dashed rgba(140,58,49,.5);border-radius:50%;
+}
+.nsf .seal b{
+  font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:13px;letter-spacing:.1em;color:var(--red);font-weight:600;line-height:1;
+}
+.nsf .seal i{
+  font-style:normal;font-family:ui-monospace,Menlo,monospace;
+  font-size:5.5px;letter-spacing:.12em;color:var(--red2);line-height:1;
+}
+
+/* ── 條碼列 ── */
+.nsf .bar{display:flex;align-items:flex-end;gap:10px;padding:11px 21px 13px;border-bottom:1px solid var(--ln)}
+.nsf .bar i{
+  flex:1;height:19px;opacity:.5;
+  background-image:repeating-linear-gradient(to right,#8d8068 0 1px,transparent 1px 3px,#8d8068 3px 5px,transparent 5px 6px,#8d8068 6px 9px,transparent 9px 12px,#8d8068 12px 13px,transparent 13px 16px);
+}
+.nsf .bar span{
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:8px;letter-spacing:.2em;color:var(--mut);white-space:nowrap;
+}
+
+/* ── 引言 ── */
+.nsf .lead{
+  margin:0;padding:19px 21px 5px;
+  font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:13.5px;line-height:2.1;color:#b8ae9f;
+}
+.nsf .lead::first-letter{font-size:26px;line-height:1;float:left;padding:5px 9px 0 0;color:#e8dcc7}
+.nsf .lead b{display:block;margin-top:13px;color:#e2d6c0;font-weight:500;font-size:13px;letter-spacing:.04em}
+
+/* ── 區塊小標 ── */
+.nsf .sec{
+  margin:0;padding:22px 21px 9px;border-top:1px solid var(--ln);
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:8.5px;letter-spacing:.3em;color:var(--mut);
+}
+.nsf .sec::before{content:"▸ ";color:var(--red2)}
+
+/* ── 檔案卡 ── */
+.nsf .ch{
+  position:relative;display:grid;grid-template-columns:96px 1fr;gap:0 15px;
+  padding:19px 21px 17px;border-top:1px dashed var(--dsh);counter-increment:nsc;
+}
+.nsf{counter-reset:nsc}
+.nsf .ch::before{
+  content:"NO." counter(nsc,decimal-leading-zero);
+  position:absolute;left:21px;top:-9px;background:var(--pp);padding-right:7px;
+  font-family:ui-monospace,Menlo,monospace;font-size:8px;letter-spacing:.24em;color:var(--red2);
+}
+.nsf .ph{
+  position:relative;width:96px;height:124px;border:1px solid #3a3128;overflow:hidden;background:#0d0b08;
+}
+.nsf .ph img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;
+  filter:grayscale(.72) contrast(1.16) sepia(.2) brightness(.84);
+}
+.nsf .ph::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to bottom,rgba(11,10,8,.42),transparent 34%,transparent 62%,rgba(11,10,8,.55)),
+    repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+}
+.nsf .ph::after{
+  content:"";position:absolute;inset:5px;pointer-events:none;
+  border:1px solid rgba(190,165,130,.16);
+  background:
+    linear-gradient(to right,rgba(190,165,130,.5) 0 9px,transparent 9px) 0 0/100% 1px no-repeat,
+    linear-gradient(to left,rgba(190,165,130,.5) 0 9px,transparent 9px) 100% 0/100% 1px no-repeat,
+    linear-gradient(to right,rgba(190,165,130,.5) 0 9px,transparent 9px) 0 100%/100% 1px no-repeat,
+    linear-gradient(to left,rgba(190,165,130,.5) 0 9px,transparent 9px) 100% 100%/100% 1px no-repeat;
+}
+.nsf .ph em{
+  position:absolute;left:0;right:0;bottom:5px;text-align:center;font-style:normal;
+  font-family:ui-monospace,Menlo,monospace;font-size:6.5px;letter-spacing:.16em;color:#c6b391;
+  text-shadow:0 1px 2px #000;
+}
+.nsf .ch h3{
+  margin:0 0 3px;display:flex;align-items:center;gap:9px;
+  font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:19px;letter-spacing:.22em;color:#f3e9d8;font-weight:600;line-height:1.3;
+}
+.nsf .ch h3::after{
+  content:"";width:5px;height:5px;border-radius:50%;background:var(--red2);
+  box-shadow:0 0 5px rgba(168,70,58,.7);flex:none;
+}
+.nsf .ch .rl{
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:9px;letter-spacing:.22em;color:#806e58;margin-bottom:12px;
+}
+.nsf .ch dl{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:8.5px;letter-spacing:.2em;line-height:1.1}
+.nsf .ch dt{float:left;clear:left;color:var(--far);margin-bottom:7px}
+.nsf .ch dd{margin:0 0 7px 52px;color:#a0917a;letter-spacing:.14em}
+.nsf .ch dd.lv{color:var(--red);font-size:10px;letter-spacing:.1em}
+.nsf .ch p{
+  grid-column:1/-1;margin:13px 0 0;padding-top:12px;border-top:1px solid #191510;
+  font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:13px;line-height:2.08;color:#aca294;
+}
+.nsf .ch q{
+  grid-column:1/-1;quotes:none;display:block;margin-top:11px;padding-left:13px;
+  border-left:1px solid #2e2820;
+  font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:12.5px;line-height:1.95;color:var(--cy);letter-spacing:.03em;
+}
+
+/* ── 名單 ── */
+.nsf .li{margin:0;padding:3px 21px;font-size:12px;line-height:1.95;color:#978d80;letter-spacing:.02em}
+.nsf .li b{color:#cdc2b1;font-weight:500}
+
+/* ── 三格機制 ── */
+.nsf .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;margin:7px 21px 0;background:var(--ln);border:1px solid var(--ln)}
+.nsf .grid div{background:var(--pp);padding:14px 11px 15px;text-align:center}
+.nsf .grid b{
+  display:block;font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:17px;color:var(--red);letter-spacing:.1em;line-height:1;margin-bottom:9px;
+}
+.nsf .grid h4{
+  margin:0 0 6px;font-family:ui-monospace,Menlo,monospace;
+  font-size:8.5px;letter-spacing:.22em;color:#9c8c74;font-weight:400;
+}
+.nsf .grid p{margin:0;font-size:10.5px;line-height:1.75;color:#7d7367;letter-spacing:.01em}
+
+/* ── 簽核 ── */
+.nsf .sign{
+  display:flex;align-items:flex-end;gap:12px;margin:24px 21px 0;padding-top:11px;
+  border-top:1px solid var(--ln);
+  font-family:ui-monospace,Menlo,monospace;font-size:8px;letter-spacing:.2em;color:#584a3b;
+}
+.nsf .sign i{flex:1;border-bottom:1px solid #2e271f;height:13px}
+
+/* ── 結語 ── */
+.nsf .end{padding:22px 21px 4px;text-align:center}
+.nsf .end p{
+  margin:0;font-family:"Noto Serif TC","Songti TC",serif;
+  font-size:14px;line-height:2.1;color:#ded2bc;letter-spacing:.06em;
+}
+.nsf .end q{
+  quotes:none;display:block;margin-top:14px;
+  font-family:ui-monospace,Menlo,monospace;
+  font-size:8.5px;letter-spacing:.28em;color:var(--red2);
+}
+
+/* ── 附註 ── */
+.nsf .note{
+  position:relative;margin:21px 18px 0;padding:16px 16px 14px;
+  border:1px dashed #2e271f;border-radius:4px;background:rgba(255,245,230,.013);
+  transform:rotate(-.35deg);
+  font-size:11.5px;line-height:1.95;color:#7f766b;letter-spacing:.02em;
+}
+.nsf .note::before{
+  content:"附　註";position:absolute;top:-7px;left:13px;background:var(--pp);padding:0 7px;
+  font-family:ui-monospace,Menlo,monospace;font-size:7.5px;letter-spacing:.3em;color:var(--mut);
+}
